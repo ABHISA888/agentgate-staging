@@ -1,0 +1,1144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ag-bg: #050505;
+  --ag-surface: #0b0b0c;
+  --ag-line: #1c1c1f;
+  --ag-text: #ededed;
+  --ag-muted: #8a8a93;
+  /* Lighter muted for small (≤12px) uppercase labels: AA on bg at small sizes. */
+  --ag-label: #a3a3ad;
+  --ag-allow: #00d084;
+  --ag-ask: #ffc247;
+  --ag-block: #ff3b30;
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--ag-bg);
+  color: var(--ag-text);
+}
+
+body {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--ag-block);
+  color: #050505;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ag-ask);
+  outline-offset: 3px;
+}
+
+@layer components {
+  .ag-label {
+    @apply font-mono text-[11px] uppercase tracking-label text-label sm:text-xs;
+  }
+}
+
+.ag-grain {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.5'/></svg>");
+}
+
+/* Static hero backdrop: also the reduced-motion / no-WebGL fallback. */
+.ag-gate-static {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 calc(100% / 24 - 1px),
+      rgba(255, 255, 255, 0.05) calc(100% / 24 - 1px) calc(100% / 24)
+    ),
+    radial-gradient(60% 50% at 80% 40%, rgba(255, 59, 48, 0.1), transparent 70%),
+    radial-gradient(40% 40% at 55% 60%, rgba(255, 194, 71, 0.06), transparent 70%),
+    radial-gradient(40% 40% at 20% 30%, rgba(0, 208, 132, 0.05), transparent 70%);
+  mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 70%, transparent);
+}
+
+.ag-flow {
+  stroke-dasharray: 4 6;
+  animation: ag-flow 1.2s linear infinite;
+}
+@keyframes ag-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+@keyframes ag-shake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-4px, 1px);
+  }
+  40% {
+    transform: translate(4px, -1px);
+  }
+  60% {
+    transform: translate(-2px, 1px);
+  }
+  80% {
+    transform: translate(2px, 0);
+  }
+}
+.ag-shake {
+  animation: ag-shake 0.32s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Terminal verdict entrances (replaces per-frame JS springs). */
+@keyframes ag-stamp {
+  0% {
+    transform: scale(2.2) rotate(-6deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(0.94) rotate(-2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(-2deg);
+    opacity: 1;
+  }
+}
+.ag-stamp {
+  animation: ag-stamp 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+@keyframes ag-slide {
+  from {
+    transform: translateX(-8px);
+    opacity: 0;
+  }
+}
+.ag-slide {
+  animation: ag-slide 0.25s ease-out both;
+}
+@keyframes ag-fade-out {
+  to {
+    opacity: 0;
+    filter: blur(6px);
+    visibility: hidden;
+  }
+}
+@keyframes ag-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ag-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* ───────── Paper theme (v2 "Incident Report") ─────────
+   Re-points the console tokens so every ui/ component works on paper.
+   Verdict colours darken to keep ≥4.5:1 on #f4f1ea. */
+.ag-paper {
+  --ag-bg: #f4f1ea;
+  --ag-surface: #ebe6da;
+  --ag-line: #111111;
+  --ag-text: #111111;
+  --ag-muted: #45423b;
+  --ag-label: #45423b;
+  --ag-allow: #006b45;
+  --ag-ask: #7a4f00;
+  --ag-block: #b3121b;
+  color-scheme: light;
+  background: var(--ag-bg);
+  color: var(--ag-text);
+}
+.ag-paper ::selection {
+  background: #ffb000;
+  color: #111;
+}
+.ag-paper :focus-visible {
+  outline-color: #97192c;
+}
+.ag-night {
+  --ag-bg: #050505;
+  --ag-surface: #0b0b0c;
+  --ag-line: #1c1c1f;
+  --ag-text: #ededed;
+  --ag-muted: #8a8a93;
+  --ag-label: #a3a3ad;
+  --ag-allow: #00d084;
+  --ag-ask: #ffc247;
+  --ag-block: #ff3b30;
+  color-scheme: dark;
+  background: var(--ag-bg);
+  color: var(--ag-text);
+}
+/* faint ruled paper + fibre */
+.ag-paper-tex {
+  background-image:
+    linear-gradient(rgba(17, 17, 17, 0.045) 1px, transparent 1px),
+    radial-gradient(rgba(17, 17, 17, 0.05) 1px, transparent 1.2px);
+  background-size:
+    100% 32px,
+    5px 5px;
+}
+.ag-tag {
+  @apply font-mono text-[11px] uppercase tracking-label sm:text-xs;
+}
+
+/* Rubber stamp (paper) */
+.ag-rubber {
+  display: inline-block;
+  border: 3px solid currentColor;
+  padding: 0.25em 0.6em;
+  font-family: var(--font-cond), sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transform: rotate(-6deg);
+  mix-blend-mode: multiply;
+  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.7'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ───────── Scroll FX (components/landing/v2/ScrollFx.tsx) ─────────
+   Server markup = final state. JS adds .fx-arm only to elements still below the fold,
+   then .fx-on when they enter. Reduced motion / no JS: never armed. */
+.fx-arm[data-fx="rise"]:not(.fx-on) {
+  opacity: 0;
+  transform: translateY(18px);
+}
+[data-fx="rise"] {
+  transition:
+    opacity 0.4s ease,
+    transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+.fx-arm[data-fx="stamp"]:not(.fx-on) {
+  opacity: 0;
+}
+.fx-on[data-fx="stamp"] {
+  animation: ag-slam 0.36s cubic-bezier(0.2, 0.9, 0.3, 1.25) var(--d, 0ms) both;
+}
+@keyframes ag-slam {
+  0% {
+    opacity: 0;
+    transform: scale(2.2) rotate(-14deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.95) rotate(-5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-6deg);
+  }
+}
+/* halftone "develop": a dot screen over the image; the dots grow until they merge
+   and the picture is fully exposed (like a print resolving). --r is animatable. */
+@property --r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 7px;
+}
+[data-fx="develop"] {
+  position: relative;
+}
+[data-fx="develop"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --r: 7px;
+  background: radial-gradient(circle, transparent var(--r), #1a0509 calc(var(--r) + 0.6px)) 0 0 /
+    10px 10px;
+  transition: --r 0.5s cubic-bezier(0.3, 0.6, 0.3, 1);
+}
+.fx-arm[data-fx="develop"]:not(.fx-on)::after {
+  --r: 0.6px;
+}
+[data-fx="develop"] img {
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.fx-arm[data-fx="develop"]:not(.fx-on) img {
+  transform: scale(1.04);
+}
+[data-fx="stagger"] > * {
+  transition:
+    opacity 0.35s ease,
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.fx-arm[data-fx="stagger"]:not(.fx-on) > * {
+  opacity: 0;
+  transform: translateY(14px);
+}
+.fx-on[data-fx="stagger"] > :nth-child(2) {
+  transition-delay: 40ms;
+}
+.fx-on[data-fx="stagger"] > :nth-child(3) {
+  transition-delay: 80ms;
+}
+.fx-on[data-fx="stagger"] > :nth-child(4) {
+  transition-delay: 120ms;
+}
+.fx-on[data-fx="stagger"] > :nth-child(5) {
+  transition-delay: 160ms;
+}
+.fx-on[data-fx="stagger"] > :nth-child(n + 6) {
+  transition-delay: 200ms;
+}
+/* phone: the whole card is visible; only Approve → green row animates */
+.fx-arm[data-fx="seq"]:not(.fx-on) [data-done] {
+  opacity: 0;
+  transform: translateY(6px);
+}
+[data-fx="seq"] [data-done] {
+  transition:
+    opacity 0.3s ease 0.75s,
+    transform 0.3s ease 0.75s;
+}
+.fx-arm[data-fx="seq"]:not(.fx-on) [data-press] {
+  background: transparent;
+  color: var(--ag-allow);
+}
+[data-fx="seq"] [data-press] {
+  transition:
+    background 0.15s ease 0.45s,
+    color 0.15s ease 0.45s,
+    transform 0.15s ease 0.45s;
+}
+.fx-arm[data-fx="seq"]:not(.fx-on) [data-tap] {
+  opacity: 0;
+}
+[data-tap] {
+  transition: opacity 0.2s ease 0.3s;
+}
+
+/* Chapters are hard cuts (paper ↔ night). v2 had a JS colour hand-off gradient here;
+   it painted grey/black bands when --t lagged behind Lenis, so it is gone (WEB-5 bug #2). */
+[data-chapter] {
+  position: relative;
+  isolation: isolate;
+}
+/* timeline spine drawn by scroll (scaleY set from JS via --p) */
+.ag-spine {
+  transform-origin: top;
+  transform: scaleY(var(--p, 1));
+}
+@media (prefers-reduced-motion: reduce) {
+  .ag-spine {
+    transform: none;
+  }
+}
+.ag-cue {
+  animation: ag-cue 1.8s ease-in-out infinite;
+}
+@keyframes ag-cue {
+  50% {
+    transform: translateY(6px);
+    opacity: 0.4;
+  }
+}
+
+/* Dashboard feed (DSH-1): live rows slide in with a verdict-coloured edge. */
+@keyframes ag-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes ag-row-flash {
+  from {
+    background-color: var(--ag-row-tint);
+  }
+}
+.ag-row-in {
+  animation:
+    ag-row-in 0.35s ease-out both,
+    ag-row-flash 1.6s ease-out;
+  box-shadow: inset 2px 0 0 var(--ag-row-edge);
+}
+.ag-row-allow {
+  --ag-row-edge: var(--ag-allow);
+  --ag-row-tint: rgb(0 208 132 / 0.12);
+}
+.ag-row-ask {
+  --ag-row-edge: var(--ag-ask);
+  --ag-row-tint: rgb(255 194 71 / 0.12);
+}
+.ag-row-block {
+  --ag-row-edge: var(--ag-block);
+  --ag-row-tint: rgb(255 59 48 / 0.18);
+}
+@keyframes ag-skeleton {
+  50% {
+    opacity: 0.4;
+  }
+}
+.ag-skeleton {
+  animation: ag-skeleton 1.2s ease-in-out infinite;
+}
+
+/* Off-screen chapters skip render until near view: faster first paint, and their
+   paper fonts (serif/hand) aren't fetched during the critical path. */
+/* Mobile only: on lg+ the How-it-works pin uses position:fixed, which containment on an
+   ancestor traps; the pin spacer then rendered as a full screen of empty black (bug #2). */
+@media (max-width: 1023px) {
+  [data-chapter] {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 1200px;
+  }
+}
+
+/* ───────── v3 "alive" layer (components/landing/v3) ───────── */
+/* custom cursor: only visible after JS sees a real mouse (.ag-cursor-on). Native cursor stays. */
+.ag-cursor-dot,
+.ag-cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.ag-cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: #ff3b30;
+  border-radius: 999px;
+}
+.ag-cursor-ring {
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+}
+.ag-cursor-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid #ff3b30;
+  border-radius: 999px;
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background 0.2s ease;
+}
+.ag-cursor-ring span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font:
+    700 9px/1 var(--font-mono),
+    monospace;
+  letter-spacing: 0.12em;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.ag-cursor-on .ag-cursor-dot,
+.ag-cursor-on .ag-cursor-ring {
+  opacity: 1;
+}
+.ag-cursor-hover .ag-cursor-ring::before {
+  transform: scale(1.9);
+  background: rgba(255, 59, 48, 0.92);
+}
+.ag-cursor-hover .ag-cursor-ring span {
+  opacity: 1;
+}
+.ag-cursor-hover .ag-cursor-dot,
+.ag-cursor-text .ag-cursor-dot,
+.ag-cursor-text .ag-cursor-ring {
+  opacity: 0;
+}
+.ag-cursor-down .ag-cursor-ring::before {
+  transform: scale(0.8);
+}
+.ag-cursor-hover.ag-cursor-down .ag-cursor-ring::before {
+  transform: scale(1.6);
+}
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .ag-cursor-dot,
+  .ag-cursor-ring {
+    display: none;
+  }
+}
+
+/* split headline words: mask + inner span (GSAP moves the inner) */
+.ag-split .ag-w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+.ag-split .ag-w > span {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* magnetic buttons ease back */
+[data-magnetic] {
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+[data-magnetic]:active {
+  scale: 0.97;
+}
+
+/* tilt cards */
+.ag-tilt {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.3s ease;
+  will-change: transform;
+}
+.ag-tilt[data-tilting] {
+  transition:
+    transform 0.08s linear,
+    box-shadow 0.3s ease;
+  z-index: 2;
+  box-shadow: 10px 10px 0 0 #111;
+}
+.ag-tilt-img img {
+  transition:
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.3s;
+}
+.ag-tilt:hover .ag-tilt-img img,
+.ag-tilt:focus-within .ag-tilt-img img {
+  transform: scale(1.08)
+    translate(calc((50% - var(--mx, 50%)) * 0.06), calc((50% - var(--my, 50%)) * 0.06));
+  filter: contrast(1.15) saturate(1.2);
+}
+.ag-tilt:focus-within {
+  outline: 2px solid #97192c;
+  outline-offset: -2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ag-tilt {
+    transform: none !important;
+  }
+}
+
+/* bypass log rows */
+.ag-row {
+  position: relative;
+  overflow: hidden;
+}
+.ag-row::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 59, 48, 0.22), transparent);
+  transform: translateX(-100%);
+}
+.ag-row:hover::after,
+.ag-row:focus-within::after {
+  animation: ag-scan 0.7s ease-out;
+}
+@keyframes ag-scan {
+  to {
+    transform: translateX(100%);
+  }
+}
+.ag-row-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+.ag-row-more > div {
+  overflow: hidden;
+}
+.ag-row:hover .ag-row-more,
+.ag-row:focus-within .ag-row-more,
+.ag-row[data-open] .ag-row-more {
+  grid-template-rows: 1fr;
+}
+@media (hover: none) {
+  .ag-row-more {
+    grid-template-rows: 1fr;
+  }
+}
+
+/* editor caret */
+.ag-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  vertical-align: -0.2em;
+  background: #111;
+  animation: ag-blink 1.05s steps(1) infinite;
+}
+@keyframes ag-blink {
+  50% {
+    opacity: 0;
+  }
+}
+/* slack typing dots */
+.ag-typing span {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+  animation: ag-dot 1s ease-in-out infinite;
+}
+.ag-typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.ag-typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes ag-dot {
+  50% {
+    transform: translateY(-4px);
+    opacity: 0.4;
+  }
+}
+.ag-pop {
+  animation: ag-slide-up 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+/* rows revealed one by one (keyframes, so hover transitions stay instant) */
+.fx-arm[data-fx="rows"]:not(.fx-on) > * {
+  opacity: 0;
+}
+.fx-on[data-fx="rows"] > * {
+  animation: ag-row-rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+@keyframes ag-row-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    box-shadow: inset 2px 0 0 #ff3b30;
+  }
+}
+
+/* ───────── v4 "story" layer (components/landing/v4) ─────────
+   Server HTML = final state. v4/Scenes adds .v4-on / .scene-on / .fill-on only when
+   motion is allowed; every rule below is scoped to those classes. */
+
+/* Pinned scenes (lg+). */
+@media (min-width: 1024px) {
+  .scene-on.v4-scene {
+    height: 420vh;
+  }
+  .scene-on.v4-how {
+    height: 340vh;
+  }
+  .scene-on .scene-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+  }
+  .scene-on .scene-stage > * {
+    width: 100%;
+  }
+
+  /* CASE_01: photo per step */
+  .scene-on .shot {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  .scene-on .shot img {
+    transform: scale(calc(1.04 + var(--p, 0) * 0.18));
+    transition: transform 0.2s linear;
+  }
+  .scene-on[data-step="0"] .shot-0,
+  .scene-on[data-step="1"] .shot-1,
+  .scene-on[data-step="2"] .shot-2,
+  .scene-on[data-step="3"] .shot-3,
+  .scene-on[data-step="4"] .shot-4 {
+    opacity: 1;
+  }
+  .scene-on[data-step="2"] .shot-hot {
+    animation: v4-glitch 0.9s steps(2) 2;
+  }
+  .scene-on[data-step="2"] .shot-hot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #ff1a2d;
+    mix-blend-mode: multiply;
+    animation: v4-flash 0.9s ease-out forwards;
+  }
+  .scene-on .shot-stamp {
+    opacity: 0;
+    transform: scale(1.8) rotate(-6deg);
+    transition:
+      opacity 0.2s,
+      transform 0.35s cubic-bezier(0.2, 1.6, 0.4, 1);
+  }
+  .scene-on.at-2 .shot-stamp {
+    opacity: 1;
+    transform: scale(1) rotate(-6deg);
+  }
+  .scene-on .scene-bar > span {
+    transform: scaleX(var(--p, 1));
+  }
+  .scene-on .scene-spine {
+    transform: scaleY(var(--p, 1));
+  }
+  .scene-on .step {
+    color: #6e6a62;
+    transition: color 0.3s;
+  }
+  .scene-on .step .step-dot {
+    background: var(--ag-bg);
+    color: #6e6a62;
+    border-color: #6e6a62;
+    transition: all 0.3s;
+  }
+  .scene-on .step-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.45s ease,
+      opacity 0.3s;
+  }
+  .scene-on .step-body > * {
+    overflow: hidden;
+    min-height: 0;
+  }
+  .scene-on.at-0 .step-0 .step-dot,
+  .scene-on.at-1 .step-1 .step-dot,
+  .scene-on.at-2 .step-2 .step-dot,
+  .scene-on.at-3 .step-3 .step-dot,
+  .scene-on.at-4 .step-4 .step-dot {
+    border-color: var(--ag-line);
+    color: var(--ag-text);
+  }
+  .scene-on[data-step="0"] .step-0,
+  .scene-on[data-step="1"] .step-1,
+  .scene-on[data-step="2"] .step-2,
+  .scene-on[data-step="3"] .step-3,
+  .scene-on[data-step="4"] .step-4 {
+    color: var(--ag-text);
+  }
+  .scene-on[data-step="0"] .step-0 .step-dot,
+  .scene-on[data-step="1"] .step-1 .step-dot,
+  .scene-on[data-step="2"] .step-2 .step-dot,
+  .scene-on[data-step="3"] .step-3 .step-dot,
+  .scene-on[data-step="4"] .step-4 .step-dot {
+    background: #b3121b;
+    border-color: #b3121b;
+    color: #fff;
+    transform: scale(1.25);
+  }
+  .scene-on[data-step="0"] .step-0 .step-body,
+  .scene-on[data-step="1"] .step-1 .step-body,
+  .scene-on[data-step="2"] .step-2 .step-body,
+  .scene-on[data-step="3"] .step-3 .step-body,
+  .scene-on[data-step="4"] .step-4 .step-body {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  /* How it works: step list */
+  .scene-on.v4-how .how-body > span {
+    overflow: hidden;
+    min-height: 0;
+  }
+  .scene-on.v4-how .how-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    overflow: hidden;
+    transition:
+      grid-template-rows 0.4s,
+      opacity 0.3s;
+  }
+  .scene-on.v4-how[data-step="0"] .how-step-0 .how-body,
+  .scene-on.v4-how[data-step="1"] .how-step-1 .how-body,
+  .scene-on.v4-how[data-step="2"] .how-step-2 .how-body,
+  .scene-on.v4-how[data-step="3"] .how-step-3 .how-body {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    margin-top: 0.35rem;
+  }
+}
+.v4-scene .scene-count::after {
+  content: "05";
+}
+.scene-on[data-step="0"] .scene-count::after {
+  content: "01";
+}
+.scene-on[data-step="1"] .scene-count::after {
+  content: "02";
+}
+.scene-on[data-step="2"] .scene-count::after {
+  content: "03";
+}
+.scene-on[data-step="3"] .scene-count::after {
+  content: "04";
+}
+@keyframes v4-glitch {
+  0% {
+    transform: translate(0);
+    filter: none;
+  }
+  25% {
+    transform: translate(-6px, 2px) skewX(-4deg);
+    filter: hue-rotate(-25deg) saturate(2.4);
+  }
+  50% {
+    transform: translate(5px, -3px);
+    clip-path: inset(12% 0 30% 0);
+  }
+  75% {
+    transform: translate(-3px, 0) skewX(3deg);
+    clip-path: inset(40% 0 8% 0);
+  }
+  100% {
+    transform: translate(0);
+    filter: none;
+    clip-path: none;
+  }
+}
+@keyframes v4-flash {
+  from {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 0.35;
+  }
+}
+
+/* How it works: panel (any width; pin only on lg) */
+.how-stage-n::after {
+  content: "stage 04/04";
+}
+.scene-on[data-step="0"] .how-stage-n::after {
+  content: "stage 01/04";
+}
+.scene-on[data-step="1"] .how-stage-n::after {
+  content: "stage 02/04";
+}
+.scene-on[data-step="2"] .how-stage-n::after {
+  content: "stage 03/04";
+}
+.how-bar {
+  transform: scaleX(1);
+}
+.scene-on .how-bar {
+  transform: scaleX(var(--p, 1));
+}
+.how-num {
+  color: var(--ag-block);
+}
+.scene-on .how-step {
+  color: var(--ag-muted);
+  transition: color 0.3s;
+}
+.scene-on .how-num {
+  color: #6b6b74;
+  transition:
+    color 0.3s,
+    transform 0.3s;
+  transform-origin: left center;
+}
+.scene-on.at-0 .how-step-0,
+.scene-on.at-1 .how-step-1,
+.scene-on.at-2 .how-step-2,
+.scene-on.at-3 .how-step-3 {
+  color: var(--ag-text);
+}
+.scene-on.at-0 .how-step-0 .how-num,
+.scene-on.at-1 .how-step-1 .how-num,
+.scene-on.at-2 .how-step-2 .how-num,
+.scene-on.at-3 .how-step-3 .how-num {
+  color: var(--ag-text);
+}
+.scene-on[data-step="0"] .how-step-0 .how-num,
+.scene-on[data-step="1"] .how-step-1 .how-num,
+.scene-on[data-step="2"] .how-step-2 .how-num,
+.scene-on[data-step="3"] .how-step-3 .how-num {
+  color: var(--ag-block);
+  transform: scale(1.15);
+}
+.how-rail {
+  height: calc(100% - 10rem);
+}
+.how-packet {
+  display: none;
+}
+.scene-on .how-rail {
+  height: calc((100% - 10rem) * min(1, var(--p, 1) * 1.15));
+}
+.scene-on .how-packet {
+  display: block;
+  top: calc(4rem + (100% - 10rem) * min(1, var(--p, 1) * 1.15) - 6px);
+  box-shadow:
+    0 0 0 4px rgb(255 59 48 / 0.25),
+    0 0 18px 4px rgb(255 59 48 / 0.6);
+}
+.scene-on .how-box {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.4s,
+    transform 0.4s,
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.scene-on.at-0 .how-box-0,
+.scene-on.at-1 .how-box-1,
+.scene-on.at-2 .how-box-2,
+.scene-on.at-3 .how-box-3 {
+  opacity: 1;
+  transform: none;
+}
+.how-box-1 {
+  border-color: var(--ag-ask);
+}
+.scene-on .how-box-1 {
+  border-color: var(--ag-line);
+}
+.scene-on.at-1 .how-box-1 {
+  border-color: var(--ag-ask);
+  box-shadow:
+    0 0 0 1px var(--ag-ask),
+    0 0 32px rgb(255 194 71 / 0.25);
+}
+.scene-on[data-step="1"] .how-box-1 {
+  animation: v4-pulse 0.9s ease-in-out infinite alternate;
+}
+.scene-on .how-caught {
+  transform: scale(0);
+  transition: transform 0.3s cubic-bezier(0.2, 1.6, 0.4, 1) 0.15s;
+}
+.scene-on.at-1 .how-caught {
+  transform: scale(1);
+}
+.how-hit {
+  background: var(--ag-block);
+  color: #fff;
+}
+.scene-on .how-rule {
+  color: var(--ag-muted);
+  background: transparent;
+}
+.scene-on.at-2 .how-rule {
+  animation: v4-scan 0.22s linear both;
+}
+.scene-on.at-2 .how-rule-1 {
+  animation-delay: 0.12s;
+}
+.scene-on.at-2 .how-rule-2 {
+  animation-delay: 0.24s;
+}
+.scene-on.at-2 .how-rule-3 {
+  animation-delay: 0.36s;
+}
+.scene-on.at-2 .how-rule-4 {
+  animation-delay: 0.48s;
+}
+.scene-on.at-2 .how-hit {
+  animation: v4-hit 0.5s 0.6s both;
+}
+.scene-on .how-stamp {
+  opacity: 0;
+  transform: scale(1.5) rotate(-4deg);
+}
+.scene-on.at-3 .how-stamp {
+  animation:
+    v4-stamp 0.4s cubic-bezier(0.2, 1.4, 0.4, 1) forwards,
+    v4-shake 0.45s 0.4s;
+}
+@keyframes v4-scan {
+  0%,
+  100% {
+    background: transparent;
+    color: var(--ag-muted);
+  }
+  50% {
+    background: rgb(237 237 237 / 0.15);
+    color: var(--ag-text);
+  }
+}
+@keyframes v4-hit {
+  0% {
+    background: transparent;
+    color: var(--ag-muted);
+  }
+  30% {
+    background: var(--ag-text);
+    color: #050505;
+  }
+  100% {
+    background: var(--ag-block);
+    color: #fff;
+  }
+}
+@keyframes v4-stamp {
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+@keyframes v4-shake {
+  20%,
+  60% {
+    transform: translateX(-7px);
+  }
+  40%,
+  80% {
+    transform: translateX(7px);
+  }
+}
+@keyframes v4-pulse {
+  to {
+    box-shadow:
+      0 0 0 3px var(--ag-ask),
+      0 0 44px rgb(255 194 71 / 0.4);
+  }
+}
+
+/* Statement: word-by-word ink fill */
+.v4-fill .fw {
+  --ink: var(--ag-text);
+}
+.v4-fill .fw-allow {
+  --ink: var(--ag-allow);
+}
+.v4-fill .fw-block {
+  --ink: var(--ag-block);
+}
+.v4-fill .fw-ask {
+  --ink: var(--ag-ask);
+}
+.v4-fill .fw {
+  color: var(--ink);
+}
+.fill-on .fw {
+  --k: clamp(0, calc(var(--p, 1) * (var(--n) + 2) - var(--i)), 1);
+  color: color-mix(in srgb, var(--ink) calc(var(--k) * 100%), #857e70);
+}
+@media (min-width: 1024px) {
+  .fill-on.v4-fill {
+    height: 240vh;
+  }
+  .fill-on .fill-stage {
+    position: sticky;
+    top: 0;
+    min-height: 100vh;
+  }
+}
+
+/* Footer wordmark */
+.v4-wm .wm-l {
+  display: inline-block;
+  color: var(--ag-text);
+}
+.wm-on .wm-l {
+  --k: clamp(0, calc(var(--wp, 1) * 13 - var(--i)), 1);
+  color: color-mix(in srgb, var(--ag-text) calc(var(--k) * 100%), transparent);
+  -webkit-text-stroke: 2px var(--ag-text);
+  transform: translateY(calc(var(--lift, 0) * -16%)) rotate(calc(var(--lift, 0) * -3deg));
+  transition:
+    transform 0.25s cubic-bezier(0.2, 1.4, 0.4, 1),
+    color 0.2s;
+}
+.wm-on .wm-l:hover {
+  color: var(--ag-block);
+  -webkit-text-stroke-color: var(--ag-block);
+}
+
+.shot-stamp {
+  mix-blend-mode: normal;
+}
+
+/* ───────── v5 stacked chapters (components/landing/v5/Stack.tsx) ─────────
+   Default (no JS / reduced motion): normal flow. `.stk-on` turns every chapter into a
+   sticky card; the next one slides up over it while it shrinks, rounds and darkens. */
+.stk {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.stk > :first-child {
+  flex: 1;
+}
+.stk-paper {
+  background: #f4f1ea;
+}
+.stk-night {
+  background: #050505;
+}
+.v4-tear svg {
+  display: block;
+}
+
+/* Evidence cards slide in from the sides (left half from left, right half from right). */
+.fx-arm[data-fx="slide-l"]:not(.fx-on) {
+  opacity: 0.001;
+  transform: translateX(-60px);
+}
+.fx-arm[data-fx="slide-r"]:not(.fx-on) {
+  opacity: 0.001;
+  transform: translateX(60px);
+}
+[data-fx="slide-l"],
+[data-fx="slide-r"] {
+  transition:
+    opacity 0.7s ease-out var(--d, 0ms),
+    transform 0.8s cubic-bezier(0.2, 0.9, 0.2, 1) var(--d, 0ms);
+}
+
+/* Hero entrance: words rise in on first paint (CSS only, no blocking overlay). */
+.hero-w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.hero-w > span {
+  display: inline-block;
+  animation: hero-rise 0.9s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+  animation-delay: calc(80ms + var(--i, 0) * 70ms);
+}
+.hero-fade {
+  animation: hero-fade 0.8s ease-out 0.55s both;
+}
+@keyframes hero-rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+@keyframes hero-fade {
+  from {
+    opacity: 0.001;
+    transform: translateY(10px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-w > span,
+  .hero-fade {
+    animation: none;
+  }
+}
